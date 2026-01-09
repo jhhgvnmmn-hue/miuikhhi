@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 | برمجة مواقع وتطبيقات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{
+background:url('https://images.unsplash.com/photo-1518770660439-4636190af475') center/cover no-repeat fixed;
+color:#fff;
+min-height:100vh;
+}
+
+.overlay{
+background:rgba(0,0,0,.75);
+min-height:100vh;
+padding:20px;
+}
+
+header{
+text-align:center;
+padding:40px 10px;
+}
+
+header h1{
+font-size:42px;
+font-weight:900;
+color:#00eaff;
+text-shadow:0 0 20px #00eaff;
+}
+
+header h2{
+font-size:22px;
+margin-top:15px;
+color:#ffd700;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin:40px 0;
+}
+
+.product{
+background:#111;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 20px #00eaff33;
+}
+
+.product img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.product div{
+padding:15px;
+}
+
+.product h3{
+margin-bottom:10px;
+}
+
+.buy{
+background:#00eaff;
+color:#000;
+padding:10px;
+border:none;
+width:100%;
+font-size:18px;
+cursor:pointer;
+}
+
+.buy:hover{background:#ffd700}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#25D366;
+color:#fff;
+font-size:30px;
+padding:15px;
+border-radius:50%;
+box-shadow:0 0 20px #25D366;
+}
+
+.admin-btn{
+position:fixed;
+top:20px;
+left:20px;
+background:#ffd700;
+color:#000;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.admin-panel{
+display:none;
+background:#000;
+padding:20px;
+border-radius:15px;
+margin-top:30px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+border:none;
+}
+
+.save{
+background:#00eaff;
+border:none;
+padding:10px;
+width:100%;
+font-size:18px;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+margin-top:40px;
+opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="admin-btn" onclick="adminLogin()">🔐 أدمن</div>
+
+<header>
+<h1 id="mainTitle">🚀 برمجة مواقع وتطبيقات 2026</h1>
+<h2 id="subTitle">قوة • إبداع • سرعة ⚡</h2>
+</header>
+
+<section class="products">
+<div class="product">
+<img id="img1" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+<div>
+<h3>موقع احترافي</h3>
+<button class="buy" onclick="order('موقع احترافي')">🛒 شراء</button>
+</div>
+</div>
+
+<div class="product">
+<img id="img2" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+<div>
+<h3>تطبيق أندرويد</h3>
+<button class="buy" onclick="order('تطبيق أندرويد')">🛒 شراء</button>
+</div>
+</div>
+</section>
+
+<div class="admin-panel" id="adminPanel">
+<h2>لوحة التحكم ⚙️</h2>
+<input id="titleInput" placeholder="العنوان الرئيسي">
+<input id="subInput" placeholder="العنوان الفرعي">
+<input id="bgInput" placeholder="رابط صورة الخلفية">
+<textarea id="msgInput" placeholder="رسالة الواتساب"></textarea>
+<button class="save" onclick="save()">💾 حفظ التعديلات</button>
+</div>
+
+<a class="whatsapp" id="whatsappBtn" href="#" target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<footer>
+🎺 2026 • موقع شباب مليح بزاف • القوة في البساطة
+</footer>
+
+<audio id="horn">
+<source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3">
+</audio>
+
+</div>
+
+<script>
+let adminCode = "20262026";
+let waNumber = "0562301177";
+let waMsg = "سلام، حاب نطلب خدمة 💻";
+
+document.getElementById("whatsappBtn").href =
+`https://wa.me/213${waNumber.substring(1)}?text=${encodeURIComponent(waMsg)}`;
+
+function order(p){
+window.open(`https://wa.me/213${waNumber.substring(1)}?text=`+
+encodeURIComponent("سلام، حاب نطلب: "+p+" 🚀"));
+}
+
+function adminLogin(){
+let c = prompt("أدخل كود الأدمن:");
+if(c === adminCode){
+document.getElementById("adminPanel").style.display="block";
+document.getElementById("horn").play();
+}else{
+alert("❌ كود خاطئ");
+}
+}
+
+function save(){
+document.getElementById("mainTitle").innerText =
+document.getElementById("titleInput").value || mainTitle.innerText;
+
+document.getElementById("subTitle").innerText =
+document.getElementById("subInput").value || subTitle.innerText;
+
+let bg = document.getElementById("bgInput").value;
+if(bg) document.body.style.background = `url('${bg}') center/cover no-repeat fixed`;
+
+waMsg = document.getElementById("msgInput").value || waMsg;
+alert("✅ تم الحفظ");
+}
+</script>
+
+</body>
+</html>
